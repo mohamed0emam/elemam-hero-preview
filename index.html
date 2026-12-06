@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظومة الإمام المحاسبية — التجارة والمحاسبة في نظام واحد</title>
+<meta name="description" content="بيع وشراء ومخزون وخزينة وتقارير في نظام واحد، وكل حركة بتتسجل مرة واحدة وبتظهر في كل مكان.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#17171A; --ink-2:#4E4E55; --ink-3:#8A8A92;
+  --line:#E6E4DE; --paper:#FFFFFF; --warm:#F7F5F1;
+  --accent:#1E8F63; --accent-soft:#EAF4EF;
+  --num:'Inter','Noto Sans Arabic',sans-serif;
+  --sans:'Noto Sans Arabic',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--warm);color:var(--ink-2);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1{margin:0;color:var(--ink);font-weight:600}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+
+/* ---------- hero ---------- */
+.hero{padding:88px 0 96px}
+.hero h1{font-size:44px;line-height:1.45;max-width:20ch}
+.hero .sub{margin:18px 0 0;font-size:17px;line-height:1.85;color:var(--ink-2);max-width:56ch}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:10px;font-size:15px;font-weight:500;border:1px solid transparent;transition:background-color .15s ease,border-color .15s ease}
+.btn-main{background:var(--ink);color:#fff}
+.btn-main:hover{background:#000}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:#CFCCC4}
+
+/* ---------- chain ---------- */
+.chain{margin-top:56px;background:var(--paper);border-radius:20px;padding:40px 36px 30px;box-shadow:0 1px 2px rgba(17,24,39,.04),0 26px 60px -34px rgba(17,24,39,.20)}
+.stations{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0;list-style:none}
+.stations::before{content:"";position:absolute;top:7px;right:10%;left:10%;height:1px;background:var(--line)}
+.station{text-align:center;padding:0 6px;min-height:104px}
+.station .dot{position:relative;display:block;width:15px;height:15px;margin:0 auto;border-radius:50%;background:#fff;border:1px solid #D6D3CB;transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.station .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:transparent;transition:background-color .3s ease}
+.station.on .dot{border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.station.on .dot::after{background:var(--accent)}
+.station .label{display:block;margin-top:15px;font-size:12.5px;line-height:1.6;color:var(--ink-3);transition:color .3s ease}
+.station.on .label{color:var(--ink)}
+.station .value{display:block;margin-top:6px;font-size:17px;line-height:1.45;color:var(--ink);font-weight:500;white-space:nowrap}
+.station .value small{display:block;margin-top:2px;font-size:11.5px;font-weight:400;color:var(--ink-3);white-space:nowrap}
+.station .delta{display:block;margin-top:5px;font-size:12.5px;line-height:1.5;color:var(--ink-3);opacity:0;transition:opacity .25s ease}
+.station .delta.up{color:var(--accent)}
+.station .delta.show{opacity:1}
+
+/* ---------- invoice strip ---------- */
+.strip{margin-top:26px;border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 28px}
+.strip .who{font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap}
+.strip .who span{font-weight:400;color:var(--ink-3)}
+.strip .math{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.strip .m{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap;font-size:14px;color:var(--ink-2)}
+.strip .m .k{color:var(--ink-3)}
+.strip .m b{color:var(--ink);font-weight:500}
+.fade{transition:opacity .18s ease}
+
+@media (max-width:900px){
+  .hero{padding:56px 0 64px}
+  .hero h1{font-size:30px;line-height:1.5;max-width:22ch}
+  .hero .sub{font-size:15.5px;margin-top:14px}
+  .chain{margin-top:36px;border-radius:16px;padding:26px 20px 22px}
+  .stations{grid-template-columns:1fr}
+  .stations::before{top:14px;bottom:14px;right:7px;left:auto;width:1px;height:auto}
+  .station{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 14px;text-align:start;padding:11px 0;min-height:0}
+  .station .dot{margin:0;grid-row:1 / 3}
+  .station .label{margin-top:0;font-size:11.5px;white-space:nowrap}
+  .station .value{margin-top:0;font-size:15px;text-align:end}
+  .station .value small{display:inline;margin-inline-start:5px}
+  .station .delta{grid-column:2 / 4;margin-top:2px;font-size:12px;text-align:start}
+  .strip{margin-top:20px;padding-top:16px;gap:8px}
+  .strip .who{white-space:normal;font-size:14px}
+  .strip .math{gap:4px 16px}
+  .strip .m{font-size:13px}
+}
+@media (prefers-reduced-motion: reduce){
+  .station .dot,.station .label,.station .delta{transition:none}
+}
+</style>
+</head>
+<body>
+
+<main class="hero">
+  <div class="wrap">
+    <h1>تجارتك ومحاسبتك في نظام واحد</h1>
+    <p class="sub">بيع وشراء ومخزون وخزينة وتقارير. كل حركة بتتسجل مرة واحدة، وبتظهر في نفس اللحظة في كل مكان: الرصيد، والخزينة، والربح.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="#trial">ابدأ التجربة</a>
+      <a class="btn btn-ghost" href="#signin">تسجيل الدخول</a>
+    </div>
+
+    <div class="chain">
+      <ol class="stations" id="stations">
+        <li class="station" data-st="purchases">
+          <span class="dot"></span>
+          <span class="label">المشتريات والتوريد</span>
+          <span class="value num" data-v="purchases">1,800.00<small>استلام 60 × 30.00</small></span>
+          <span class="delta num" data-d="purchases"></span>
+        </li>
+        <li class="station" data-st="stock">
+          <span class="dot"></span>
+          <span class="label">المخازن والباركود</span>
+          <span class="value num" data-v="stock">300<small>أرز 1 كجم</small></span>
+          <span class="delta num" data-d="stock"></span>
+        </li>
+        <li class="station" data-st="pos">
+          <span class="dot"></span>
+          <span class="label">الكاشير والمبيعات</span>
+          <span class="value num" data-v="pos">924.00<small>24 × 38.50</small></span>
+          <span class="delta num" data-d="pos"></span>
+        </li>
+        <li class="station" data-st="cash">
+          <span class="dot"></span>
+          <span class="label">الخزينة والشيكات</span>
+          <span class="value num" data-v="cash">48,320.00</span>
+          <span class="delta num" data-d="cash"></span>
+        </li>
+        <li class="station" data-st="reports">
+          <span class="dot"></span>
+          <span class="label">الأرباح والتقارير</span>
+          <span class="value num" data-v="reports">3,410.00</span>
+          <span class="delta num" data-d="reports"></span>
+        </li>
+      </ol>
+
+      <div class="strip">
+        <div class="who fade" id="who">فاتورة رقم 1042 <span id="whoSub">· سوبر ماركت النور · أرز 1 كجم</span></div>
+        <div class="math fade" id="math"><span class="m"><span class="k">الفاتورة</span><span class="num">24 × 38.50 = <b>924.00</b></span></span><span class="m"><span class="k">التكلفة</span><span class="num">24 × 30.00 = 720.00</span></span><span class="m"><span class="k">الربح</span><span class="num"><b>204.00</b></span></span></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // One item and one customer per cycle. Every figure on the page is derived
+  // from qty, cost and price, so the arithmetic on screen always closes:
+  // total = qty × price, profit = total − qty × cost, stock −qty, cash +total.
+  var CYCLES = [
+    { no: 1042, customer: 'سوبر ماركت النور',      item: 'أرز 1 كجم',  qty: 24, cost: 30.00, price: 38.50, supply: 60, stock0: 240 },
+    { no: 1043, customer: 'بقالة الحاج سيد',       item: 'زيت 1 لتر',  qty: 18, cost: 49.50, price: 62.00, supply: 40, stock0: 96 },
+    { no: 1044, customer: 'مخازن الدلتا',          item: 'شاي 250 جم', qty: 30, cost: 36.00, price: 45.00, supply: 48, stock0: 150 },
+    { no: 1045, customer: 'توزيع الأغذية الشرقية', item: 'سكر 1 كجم',  qty: 40, cost: 22.00, price: 27.50, supply: 80, stock0: 320 }
+  ];
+
+  var money = function (n) {
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+
+  var state = { cash: 48320, profit: 3410, stock: 0 };
+
+  var el = {
+    stations: document.getElementById('stations'),
+    who: document.getElementById('who'),
+    whoSub: document.getElementById('whoSub'),
+    math: document.getElementById('math')
+  };
+  var nodes = {};
+  [].forEach.call(el.stations.querySelectorAll('.station'), function (s) {
+    nodes[s.getAttribute('data-st')] = {
+      root: s,
+      value: s.querySelector('[data-v]'),
+      delta: s.querySelector('[data-d]')
+    };
+  });
+
+  function setValue(key, html) { nodes[key].value.innerHTML = html; }
+  function setDelta(key, text, up) {
+    var d = nodes[key].delta;
+    d.textContent = text || '';
+    d.classList.toggle('up', !!up);
+    d.classList.toggle('show', !!text);
+  }
+  function clearDeltas() {
+    Object.keys(nodes).forEach(function (k) { setDelta(k, '', false); });
+  }
+  function light(key, on) { nodes[key].root.classList.toggle('on', !!on); }
+  function allOff() { Object.keys(nodes).forEach(function (k) { light(k, false); }); }
+
+  // count up; integers for quantities, two decimals for money
+  function countTo(key, from, to, decimals, small) {
+    var fmt = function (v) {
+      var s = decimals ? money(v) : String(Math.round(v));
+      return s + (small ? '<small>' + small + '</small>' : '');
+    };
+    if (reduce) { setValue(key, fmt(to)); return; }
+    var t0 = performance.now(), dur = 420;
+    (function tick(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      setValue(key, fmt(from + (to - from) * eased));
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  var idx = 0;
+  var timers = [];
+  function later(fn, ms) { timers.push(window.setTimeout(fn, ms)); }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  function cycle() {
+    clearTimers();
+    allOff();
+    clearDeltas();
+
+    var c = CYCLES[idx % CYCLES.length];
+    idx += 1;
+
+    var total = c.qty * c.price;
+    var costTotal = c.qty * c.cost;
+    var profit = total - costTotal;
+    var supplyTotal = c.supply * c.cost;
+
+    // 1. the supply lands at the warehouse
+    later(function () {
+      light('purchases', true);
+      setValue('purchases', money(supplyTotal) + '<small>استلام ' + c.supply + ' × ' + money(c.cost) + '</small>');
+      setDelta('purchases', '+' + c.supply, true);
+      state.stock = c.stock0 + c.supply;
+      setValue('stock', state.stock + '<small>' + c.item + '</small>');
+    }, 0);
+
+    // 2. the shelf holds it
+    later(function () {
+      light('purchases', false);
+      light('stock', true);
+    }, 900);
+
+    // 3. the sale happens at the cashier
+    later(function () {
+      light('stock', false);
+      light('pos', true);
+      setValue('pos', money(total) + '<small>' + c.qty + ' × ' + money(c.price) + '</small>');
+      el.who.firstChild.nodeValue = 'فاتورة رقم ' + c.no + ' ';
+      el.whoSub.textContent = '· ' + c.customer + ' · ' + c.item;
+      el.math.innerHTML =
+        '<span class="m"><span class="k">الفاتورة</span><span class="num">' + c.qty + ' × ' + money(c.price) + ' = <b>' + money(total) + '</b></span></span>' +
+        '<span class="m"><span class="k">التكلفة</span><span class="num">' + c.qty + ' × ' + money(c.cost) + ' = ' + money(costTotal) + '</span></span>' +
+        '<span class="m"><span class="k">الربح</span><span class="num"><b>' + money(profit) + '</b></span></span>';
+    }, 1800);
+
+    // 4. the same moment: stock down, cash up, profit up
+    later(function () {
+      light('pos', false);
+      var stockFrom = state.stock;
+      state.stock = stockFrom - c.qty;
+      var cashFrom = state.cash;
+      state.cash = cashFrom + total;
+      var profitFrom = state.profit;
+      state.profit = profitFrom + profit;
+
+      light('stock', true); light('cash', true); light('reports', true);
+      countTo('stock', stockFrom, state.stock, 0, c.item);
+      setDelta('stock', '−' + c.qty, false);
+      countTo('cash', cashFrom, state.cash, 2);
+      setDelta('cash', '+' + money(total), true);
+      countTo('reports', profitFrom, state.profit, 2);
+      setDelta('reports', '+' + money(profit), true);
+    }, 2600);
+
+    // 5. settle, then the next invoice
+    later(function () { allOff(); }, 5200);
+    later(cycle, 6400);
+  }
+
+  cycle();
+})();
+</script>
+</body>
+</html>
