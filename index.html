@@ -233,7 +233,7 @@ h1{margin:0;color:var(--ink);font-weight:600}
     later(function () {
       light('purchases', false);
       light('stock', true);
-    }, 900);
+    }, 1600);
 
     // 3. the sale happens at the cashier
     later(function () {
@@ -246,7 +246,7 @@ h1{margin:0;color:var(--ink);font-weight:600}
         '<span class="m"><span class="k">الفاتورة</span><span class="num">' + c.qty + ' × ' + money(c.price) + ' = <b>' + money(total) + '</b></span></span>' +
         '<span class="m"><span class="k">التكلفة</span><span class="num">' + c.qty + ' × ' + money(c.cost) + ' = ' + money(costTotal) + '</span></span>' +
         '<span class="m"><span class="k">الربح</span><span class="num"><b>' + money(profit) + '</b></span></span>';
-    }, 1800);
+    }, 3200);
 
     // 4. the same moment: stock down, cash up, profit up
     later(function () {
@@ -265,11 +265,11 @@ h1{margin:0;color:var(--ink);font-weight:600}
       setDelta('cash', '+' + money(total), true);
       countTo('reports', profitFrom, state.profit, 2);
       setDelta('reports', '+' + money(profit), true);
-    }, 2600);
+    }, 4800);
 
-    // 5. settle, then the next invoice
-    later(function () { allOff(); }, 5200);
-    later(cycle, 6400);
+    // 5. hold the finished arithmetic, then the next invoice
+    later(function () { allOff(); }, 8400);
+    later(cycle, 9800);
   }
 
   cycle();
